@@ -139,6 +139,10 @@ __pycache__/
 # **/.vscode
 .azure
 .terraform
+*.tfstate
+*.tfstate.*
+crash.log
+terraform.tfvars
 test-results/
 playwright-report/
 playwright/.cache/

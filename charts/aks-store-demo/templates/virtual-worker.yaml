@@ -25,11 +25,11 @@ spec:
           value: {{ .Values.virtualWorker.ordersPerHour | quote }}
         resources:
           requests:
-            cpu: 1m
-            memory: 1Mi
+            cpu: 10m
+            memory: 16Mi
           limits:
-            cpu: 2m
-            memory: 20Mi
+            cpu: 100m
+            memory: 64Mi
         readinessProbe:
           exec:
             command:

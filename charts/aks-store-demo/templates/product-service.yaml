@@ -24,11 +24,11 @@ spec:
           value: "http://ai-service:5001/"
         resources:
           requests:
-            cpu: 1m
-            memory: 1Mi
+            cpu: 10m
+            memory: 16Mi
           limits:
-            cpu: 2m
-            memory: 20Mi
+            cpu: 150m
+            memory: 64Mi
         readinessProbe:
           httpGet:
             path: /health

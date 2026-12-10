@@ -58,10 +58,10 @@ spec:
         {{- end }}
         resources:
           requests:
-            cpu: 1m
+            cpu: 25m
             memory: 50Mi
           limits:
-            cpu: 75m
+            cpu: 250m
             memory: 128Mi
         startupProbe:
           httpGet:
@@ -91,10 +91,10 @@ spec:
         command: ['sh', '-c', 'until nc -zv rabbitmq 5672; do echo waiting for rabbitmq; sleep 2; done;']
         resources:
           requests:
-            cpu: 1m
+            cpu: 25m
             memory: 50Mi
           limits:
-            cpu: 75m
+            cpu: 250m
             memory: 128Mi
       {{- end }}
 ---

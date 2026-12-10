@@ -33,6 +33,16 @@ resource "azurerm_federated_identity_credential" "example3" {
   subject                   = "system:serviceaccount:${var.k8s_namespace}:makeline-service"
 }
 
+# Federated credential matching the single ServiceAccount created by the local Helm chart
+resource "azurerm_federated_identity_credential" "helm_sa" {
+  count                     = local.deploy_azure_openai || local.deploy_azure_servicebus || local.deploy_azure_cosmosdb ? 1 : 0
+  name                      = "helm-service-account"
+  user_assigned_identity_id = azurerm_user_assigned_identity.example[0].id
+  audience                  = ["api://AzureADTokenExchange"]
+  issuer                    = module.aks.oidc_issuer_profile_issuer_url
+  subject                   = "system:serviceaccount:${var.k8s_namespace}:${azurerm_user_assigned_identity.example[0].name}"
+}
+
 resource "azurerm_role_assignment" "aoai_mid" {
   count                = local.deploy_azure_openai ? 1 : 0
   principal_id         = azurerm_user_assigned_identity.example[0].principal_id

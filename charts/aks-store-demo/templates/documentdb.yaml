@@ -30,10 +30,10 @@ spec:
           name: documentdb
         resources:
           requests:
-            cpu: 5m
+            cpu: 50m
             memory: 75Mi
           limits:
-            cpu: 25m
+            cpu: 500m
             memory: 1024Mi
         startupProbe:
           tcpSocket:

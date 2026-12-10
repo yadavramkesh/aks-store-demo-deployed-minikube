@@ -70,11 +70,11 @@ spec:
         {{- end }}
         resources:
           requests:
-            cpu: 1m
-            memory: 6Mi
+            cpu: 10m
+            memory: 16Mi
           limits:
-            cpu: 5m
-            memory: 20Mi
+            cpu: 150m
+            memory: 64Mi
         startupProbe:
           httpGet:
             path: /liveness

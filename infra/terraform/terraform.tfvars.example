@@ -1,0 +1,26 @@
+# Copy this file to terraform.tfvars and adjust values as needed:
+#   cp terraform.tfvars.example terraform.tfvars
+
+environment           = "dev"
+location              = "eastus2"
+aks_node_pool_vm_size = "Standard_D2s_v6"
+k8s_namespace         = "pets"
+
+# Optional Azure Container Registry (if "false", Helm pulls from source_registry)
+deploy_azure_container_registry = "false"
+source_registry                 = "ghcr.io/azure-samples"
+
+# Optional Azure OpenAI (required only if enabling ai-service)
+deploy_azure_openai           = "false"
+azure_openai_location         = "swedencentral"
+deploy_image_generation_model = "false"
+
+# Optional Azure Service Bus (replaces in-cluster RabbitMQ when "true")
+deploy_azure_servicebus = "false"
+
+# Optional Azure Cosmos DB (replaces in-cluster DocumentDB when "true")
+deploy_azure_cosmosdb = "false"
+cosmosdb_account_kind = "GlobalDocumentDB" # "GlobalDocumentDB" (SQL API) or "MongoDB"
+
+# Optional Log Analytics, Managed Prometheus, and Container Insights
+deploy_observability_tools = "false"
